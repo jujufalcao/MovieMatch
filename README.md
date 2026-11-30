@@ -71,7 +71,7 @@ Optional Nice-to-have Stories
     - => Discover/Movie Recommendations Screen
 - Discover/Movie Recommendations Screen
     - => Movie Details Screen (Optional)
-- Movie Details Screen
+- Movie Details Screen (Optional)
     - => Return to Discover/Movie Recommendations Screen
     - => Watchlist Screen (Optional)
 - Watchlist Screen (Optional)
