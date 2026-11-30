@@ -14,6 +14,8 @@ title: App Brainstorming
     - Helps group split a bill. Users can input the tax rate as well as any other expenses like tips. Will calculate each individual's total.
 5. Movie Assistant
     - Helps friends pick a movie based on their preferences. Selects movies that fits everyone's interests. 
+6. Book Connect
+    - Suggets books based on a user's genre preferences, past books read, and author's they like.
 
 ## Top 3 Ideas:
 1. Book Swap App
