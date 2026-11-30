@@ -76,8 +76,9 @@ Optional Nice-to-have Stories
     - => Watchlist Screen (Optional)
 - Watchlist Screen (Optional)
     - => Movie Details Screen (Optional) 
-- Profiel Screen
+- Profile Screen
     - => Welcome/Login Screen (after logging out)
 
 ## Wireframes
 
+<img src="MovieMatchWireframe.jpg" width=600>
