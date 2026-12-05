@@ -12,9 +12,9 @@ import ParseSwift
 
 struct RegistrationView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var navigateToGroups = false
 
     @State private var fullName = ""
-    @State private var username = ""
     @State private var email = ""
     @State private var password = ""
     @State private var confirmPassword = ""
@@ -112,6 +112,9 @@ struct RegistrationView: View {
             }
         }
         .navigationBarBackButtonHidden(false)
+        .navigationDestination(isPresented: $navigateToGroups) {
+            CreateJoinGroupView()
+        }
         .alert("Registration Error", isPresented: $showError) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -122,11 +125,9 @@ struct RegistrationView: View {
     // Register user with Back4App
     private func registerUser() {
         let cleanName = fullName.trimmingCharacters(in: .whitespaces)
-        let cleanUsername = username.trimmingCharacters(in: .whitespaces)
         let cleanEmail = email.trimmingCharacters(in: .whitespaces)
 
         guard !cleanName.isEmpty,
-              !cleanUsername.isEmpty,
               !cleanEmail.isEmpty,
               !password.isEmpty,
               !confirmPassword.isEmpty else {
@@ -152,7 +153,7 @@ struct RegistrationView: View {
         Task {
             do {
                 let newUser = MovieMatchUser(
-                    username: cleanUsername,
+                    username: cleanEmail,
                     email: cleanEmail,
                     password: password,
                     fullName: cleanName
@@ -160,12 +161,11 @@ struct RegistrationView: View {
 
                 let signedUpUser = try await newUser.signup()
 
-                print("Registered user: \(signedUpUser.username ?? "")")
+                print("Registered user: \(signedUpUser.email ?? "")")
 
                 await MainActor.run {
                     isLoading = false
-                    // Registration automatically logs the user in.
-                    // We'll navigate to Home when we implement it.
+                    navigateToGroups = true
                 }
 
             } catch {

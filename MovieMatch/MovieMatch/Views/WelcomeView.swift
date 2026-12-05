@@ -12,6 +12,7 @@ import SwiftUI
 struct WelcomeView: View {
     @State private var email = ""
     @State private var password = ""
+    @State private var navigateToGroups = false
 
     var body: some View {
         ZStack {
@@ -57,7 +58,7 @@ struct WelcomeView: View {
                         .cornerRadius(12)
 
                     Button(action: {
-                        // Login action will be added later
+                        navigateToGroups = true
                     }) {
                         Text("Log In")
                             .fontWeight(.bold)
@@ -88,6 +89,9 @@ struct WelcomeView: View {
 
                 Spacer()
             }
+        }
+        .navigationDestination(isPresented: $navigateToGroups) {
+                    CreateJoinGroupView()
         }
     }
 }
