@@ -23,7 +23,7 @@ The Movie Match app helps friends decide what movie to watch based on everyone's
 Required Must-have Stories
 - Users can view different movie genres and select the ones they enjoy watching.
 - Users can create or join a group so they can compare their movie preferences.
-- The app will compare the genres selected my each group member and make recommendations based on common interests. If there are no matching genres between members, it will find a combination of genres.
+- The app will compare the genres selected by each group member and make recommendations based on common interests. If there are no matching genres between members, it will find a combination of genres.
 - The app uses a movie database API to generate movie recommendations based on the group's preferences. Users will be able to view movie titles, posters, descriptions, and other basic information. 
 - Users can view and update their profile information and manage their account settings.
 
