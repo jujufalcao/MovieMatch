@@ -70,19 +70,19 @@ struct WelcomeView: View {
                     .padding(.bottom, 50)
                     
 
-                    Button(action: {
-                        // Registration navigation will be added later
-                    }) {
-                        Text("Create Account")
-                            .fontWeight(.semibold)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Color.white, lineWidth: 1)
-                            )
+                    
+                    NavigationLink(destination: RegistrationView()) {
+                        HStack(spacing: 4) {
+                            Text("Don't have an account? ")
+                                .foregroundColor(.gray)
+
+                            Text("Sign up.")
+                                .fontWeight(.semibold)
+                                .foregroundColor(.red)
+                        }
+                        .font(.subheadline)
                     }
+
                 }
                 .padding(.horizontal, 30)
 
