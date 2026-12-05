@@ -23,16 +23,16 @@ The Movie Match app helps friends decide what movie to watch based on everyone's
 Required Must-have Stories
 - [x] Users can view different movie genres and select the ones they enjoy watching.
 - [x] Users can create or join a group so they can compare their movie preferences.
-- [] The app will compare the genres selected by each group member and make recommendations based on common interests. If there are no matching genres between members, it will find a combination of genres.
-- [] The app uses a movie database API to generate movie recommendations based on the group's preferences. Users will be able to view movie titles, posters, descriptions, and other basic information. 
-- [] Users can view and update their profile information and manage their account settings.
+- [ ] The app will compare the genres selected by each group member and make recommendations based on common interests. If there are no matching genres between members, it will find a combination of genres.
+- [ ] The app uses a movie database API to generate movie recommendations based on the group's preferences. Users will be able to view movie titles, posters, descriptions, and other basic information. 
+- [ ] Users can view and update their profile information and manage their account settings.
 
 
 Optional Nice-to-have Stories
-- Users can filter recommendations based on ratings, runtime, and other preferences.
-- Users can view additional movie information such as its cast, trailer, and similar movies.
-- Group members can vote on recommended movies to decide which one to they will watch. 
-- Users can save movies they are interested in watching later so its easier to find.
+- [ ] Users can filter recommendations based on ratings, runtime, and other preferences.
+- [ ] Users can view additional movie information such as its cast, trailer, and similar movies.
+- [ ] Group members can vote on recommended movies to decide which one to they will watch. 
+- [ ] Users can save movies they are interested in watching later so its easier to find.
 
 ### 2. Screen Archetypes
 #### Required Screens
