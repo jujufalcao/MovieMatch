@@ -82,3 +82,6 @@ Optional Nice-to-have Stories
 ## Wireframes
 
 <img src="MovieMatchWireframe.jpg" width=600>
+
+## Sprint 1 App Demo
+<img src="MovieMatchDemo.gif" width=300>
