@@ -84,4 +84,4 @@ Optional Nice-to-have Stories
 <img src="MovieMatchWireframe.jpg" width=600>
 
 ## Sprint 1 App Demo
-<img src="MovieMatchDemo.gif" width=300>
+<img src="MovieMatchDemo1.gif" width=300>
