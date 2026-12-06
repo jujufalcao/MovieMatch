@@ -8,11 +8,15 @@
 
 
 import SwiftUI
+import ParseSwift
 
 struct WelcomeView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var navigateToGroups = false
+    @State private var isLoading = false
+    @State private var errorMessage = ""
+    @State private var showError = false
 
     var body: some View {
         ZStack {
@@ -57,17 +61,23 @@ struct WelcomeView: View {
                         .background(Color.white)
                         .cornerRadius(12)
 
-                    Button(action: {
-                        navigateToGroups = true
-                    }) {
-                        Text("Log In")
-                            .fontWeight(.bold)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.red)
-                            .cornerRadius(12)
+                    Button(action: loginUser) {
+                        if isLoading {
+                            ProgressView()
+                                .tint(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                        } else {
+                            Text("Log In")
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                        }
                     }
+                    .background(Color.red)
+                    .cornerRadius(12)
+                    .disabled(isLoading)
                     .padding(.bottom, 50)
                     
 
@@ -92,6 +102,46 @@ struct WelcomeView: View {
         }
         .navigationDestination(isPresented: $navigateToGroups) {
                     CreateJoinGroupView()
+        }
+        .alert("Login Failed", isPresented: $showError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(errorMessage)
+        }
+    }
+    
+    private func loginUser() {
+        let cleanEmail = email.trimmingCharacters(in: .whitespaces)
+
+        guard !cleanEmail.isEmpty, !password.isEmpty else {
+            errorMessage = "Please enter your email and password."
+            showError = true
+            return
+        }
+
+        isLoading = true
+
+        Task {
+            do {
+                let loggedInUser = try await MovieMatchUser.login(
+                    username: cleanEmail,
+                    password: password
+                )
+
+                print("Logged in:", loggedInUser.email ?? "")
+
+                await MainActor.run {
+                    isLoading = false
+                    navigateToGroups = true
+                }
+
+            } catch {
+                await MainActor.run {
+                    isLoading = false
+                    errorMessage = "Invalid email or password. Please try again."
+                    showError = true
+                }
+            }
         }
     }
 }

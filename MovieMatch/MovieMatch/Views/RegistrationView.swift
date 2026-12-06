@@ -159,6 +159,9 @@ struct RegistrationView: View {
                     fullName: cleanName
                 )
 
+                print("Current user:", MovieMatchUser.current?.objectId ?? "None")
+                print("New user:", newUser.objectId ?? "None")
+
                 let signedUpUser = try await newUser.signup()
 
                 print("Registered user: \(signedUpUser.email ?? "")")
