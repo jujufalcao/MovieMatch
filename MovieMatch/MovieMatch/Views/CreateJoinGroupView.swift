@@ -13,6 +13,7 @@ import ParseSwift
 struct CreateJoinGroupView: View {
     @State private var groupName = ""
     @State private var invitationCode = ""
+    @State private var selectedGroup: MovieGroup? = nil
     
     @State private var isLoading = false
     @State private var errorMessage = ""
@@ -129,12 +130,16 @@ struct CreateJoinGroupView: View {
             Text(successMessage)
         }
         .alert("Error", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
+            Button("OK") {
+                navigateToGenres = true
+            }
         } message: {
             Text(errorMessage)
         }
         .navigationDestination(isPresented: $navigateToGenres) {
-            GenreSelectionView()
+            if let group = selectedGroup {
+                GenreSelectionView(group: group)
+            }
         }
     }
     private func createGroup() {
@@ -182,6 +187,7 @@ struct CreateJoinGroupView: View {
 
                 await MainActor.run {
                     isLoading = false
+                    selectedGroup = savedGroup
                     createdInvitationCode = savedGroup.invitationCode ?? invitationCode
                     successTitle = "Group Created!"
                     successMessage = "Your invitation code is \(createdInvitationCode)"
@@ -252,6 +258,7 @@ struct CreateJoinGroupView: View {
                 await MainActor.run {
                     isJoining = false
                     invitationCode = ""
+                    selectedGroup = group
                     navigateToGenres = true
                 }
                 

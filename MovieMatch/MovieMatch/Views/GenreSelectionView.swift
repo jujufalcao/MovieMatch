@@ -8,10 +8,17 @@
 
 
 import SwiftUI
+import ParseSwift
 
 struct GenreSelectionView: View {
+    let group: MovieGroup
     
     @State private var selectedGenres: Set<String> = []
+    @State private var isSaving = false
+    @State private var errorMessage = ""
+    @State private var showError = false
+    @State private var showSuccess = false
+    @State private var navigateToWaiting = false
     
     private let genres = [
         "Action", "Comedy",
@@ -50,7 +57,7 @@ struct GenreSelectionView: View {
                         .padding(.bottom, 50)
                 }
                 .padding(.top, 30)
-
+                
                 // Subtitle above the cards
                 Text("Select the genres you enjoy:")
                     .font(.title2)
@@ -121,7 +128,9 @@ struct GenreSelectionView: View {
                 
                 // Continue Button
                 Button {
-                    // We'll implement this next
+                    Task {
+                        await savePreferences()
+                    }
                 } label: {
                     Text("Continue")
                         .fontWeight(.bold)
@@ -144,11 +153,43 @@ struct GenreSelectionView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
     
-    struct GenreSelectionView_Previews: PreviewProvider {
-        static var previews: some View {
-            NavigationStack {
-                GenreSelectionView()
-            }
+    private func savePreferences() async {
+        guard let currentUser = MovieMatchUser.current else {
+            errorMessage = "Please log in before submitting your preferences."
+            showError = true
+            return
+        }
+        
+        isSaving = true
+        
+        do {
+            let userPointer = try Pointer(currentUser)
+            let groupPointer = try Pointer(group)
+            
+            let preference = GenrePreference(
+                user: userPointer,
+                group: groupPointer,
+                genres: Array(selectedGenres)
+            )
+            
+            _ = try await preference.save()
+            
+            isSaving = false
+            navigateToWaiting = true
+            
+        } catch {
+            isSaving = false
+            errorMessage = error.localizedDescription
+            showError = true
+        }
+    }
+}
+struct GenreSelectionView_Previews: PreviewProvider {
+    static var previews: some View {
+        NavigationStack {
+            GenreSelectionView(
+                group: MovieGroup()
+            )
         }
     }
 }
