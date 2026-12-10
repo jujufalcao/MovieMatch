@@ -17,7 +17,6 @@ struct GenreSelectionView: View {
     @State private var isSaving = false
     @State private var errorMessage = ""
     @State private var showError = false
-    @State private var showSuccess = false
     @State private var navigateToWaiting = false
     
     private let genres = [
@@ -144,13 +143,19 @@ struct GenreSelectionView: View {
                         )
                         .cornerRadius(12)
                 }
-                .disabled(selectedGenres.isEmpty)
+                .disabled(selectedGenres.isEmpty || isSaving)
             }
             .padding(.horizontal, 25)
             .padding(.bottom, 20)
         }
-        .navigationTitle("Choose Genres")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $navigateToWaiting) {
+            WaitingView(group: group)
+        }
+        .alert("Error", isPresented: $showError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(errorMessage)
+        }
     }
     
     private func savePreferences() async {

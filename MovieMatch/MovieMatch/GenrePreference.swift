@@ -21,3 +21,13 @@ struct GenrePreference: ParseObject {
     var group: Pointer<MovieGroup>?
     var genres: [String]?
 }
+
+extension GenrePreference {
+    init(user: Pointer<MovieMatchUser>,
+         group: Pointer<MovieGroup>,
+         genres: [String]) {
+        self.user = user
+        self.group = group
+        self.genres = genres
+    }
+}
