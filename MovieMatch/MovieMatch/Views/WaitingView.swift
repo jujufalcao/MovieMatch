@@ -6,14 +6,19 @@
 //
 
 
+
 import SwiftUI
 import ParseSwift
 
 struct WaitingView: View {
+
     let group: MovieGroup
 
-    @State private var members: [MovieMatchUser] = []
+    @State private var memberIDs: [String] = []
+    @State private var memberNames: [String] = []
     @State private var submittedIDs: Set<String> = []
+    @State private var currentGroup: MovieGroup?
+
     @State private var isLoading = true
     @State private var errorMessage = ""
     @State private var showError = false
@@ -24,6 +29,7 @@ struct WaitingView: View {
             Color.black.ignoresSafeArea()
 
             VStack(spacing: 25) {
+
                 Text("MovieMatch")
                     .font(.largeTitle)
                     .fontWeight(.bold)
@@ -37,19 +43,25 @@ struct WaitingView: View {
                 Text(group.name ?? "Your Group")
                     .foregroundColor(.gray)
 
-                if isLoading && members.isEmpty {
+                if isLoading && memberIDs.isEmpty {
                     ProgressView()
                         .tint(.white)
                 } else {
                     VStack(spacing: 20) {
-                        ForEach(members, id: \.objectId) { member in
+
+                        ForEach(memberIDs.indices, id: \.self) { index in
                             HStack {
-                                Text(member.fullName ?? member.username ?? "Group Member")
-                                    .foregroundColor(.white)
+
+                                Text(
+                                    index < memberNames.count
+                                    ? memberNames[index]
+                                    : "Group Member"
+                                )
+                                .foregroundColor(.white)
 
                                 Spacer()
 
-                                let hasSubmitted = submittedIDs.contains(member.objectId ?? "")
+                                let hasSubmitted = submittedIDs.contains(memberIDs[index])
 
                                 Text(hasSubmitted ? "Submitted" : "Pending")
                                     .font(.subheadline)
@@ -71,7 +83,7 @@ struct WaitingView: View {
         .navigationTitle("Group Status")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $navigateToRecommendations) {
-            RecommendationsView(group: group)
+            RecommendationsView(group: currentGroup ?? group)
         }
         .alert("Error", isPresented: $showError) {
             Button("OK", role: .cancel) { }
@@ -80,12 +92,14 @@ struct WaitingView: View {
         }
         .task {
             while !Task.isCancelled {
+
                 await refreshStatus()
 
-                if !members.isEmpty &&
-                    members.allSatisfy({
-                        submittedIDs.contains($0.objectId ?? "")
+                if !memberIDs.isEmpty &&
+                    memberIDs.allSatisfy({
+                        submittedIDs.contains($0)
                     }) {
+
                     navigateToRecommendations = true
                     break
                 }
@@ -97,38 +111,75 @@ struct WaitingView: View {
 
     @MainActor
     private func refreshStatus() async {
+
         do {
-            let fetchedMembers = try await MovieMatchUser.queryRelations(
-                "members",
-                parent: group
+
+            // Get the latest group record from Back4App
+            guard let groupID = group.objectId else {
+                errorMessage = "Could not identify this group."
+                showError = true
+                isLoading = false
+                return
+            }
+
+            let groups = try await MovieGroup.query(
+                "objectId" == groupID
             ).find()
 
-            let groupPointer = try Pointer(group)
+            guard let latestGroup = groups.first else {
+                errorMessage = "Could not find this group."
+                showError = true
+                isLoading = false
+                return
+            }
+
+            currentGroup = latestGroup
+
+            // Get the latest member IDs and names
+            let ids = latestGroup.memberIDs ?? []
+            let names = latestGroup.memberNames ?? []
+
+            memberIDs = ids
+            memberNames = names
+
+            print("GROUP MEMBERS FOUND: \(ids.count)")
+
+            for index in ids.indices {
+                let name = index < names.count ? names[index] : "Group Member"
+                print("MEMBER: \(name)")
+                print("MEMBER ID: \(ids[index])")
+            }
+
+            // Find all preferences belonging to this group
+            let groupPointer = try Pointer(latestGroup)
 
             let preferences = try await GenrePreference.query(
                 "group" == groupPointer
             ).find()
 
-            var ids = Set<String>()
+            print("PREFERENCES FOUND: \(preferences.count)")
 
-            for member in fetchedMembers {
-                guard let memberID = member.objectId else { continue }
-
-                if preferences.contains(where: {
-                    $0.user?.objectId == memberID
-                }) {
-                    ids.insert(memberID)
+            // Get the IDs of users who submitted preferences
+            let submittedUserIDs = Set(
+                preferences.compactMap {
+                    $0.user?.objectId
                 }
-            }
+            )
 
-            members = fetchedMembers
-            submittedIDs = ids
+            // Only count submissions from actual group members
+            submittedIDs = submittedUserIDs.intersection(Set(ids))
+
+            print("SUBMITTED MEMBERS: \(submittedIDs.count)")
+
             isLoading = false
 
         } catch {
+
             isLoading = false
             errorMessage = error.localizedDescription
             showError = true
+
+            print("WAITING VIEW ERROR: \(error.localizedDescription)")
         }
     }
 }

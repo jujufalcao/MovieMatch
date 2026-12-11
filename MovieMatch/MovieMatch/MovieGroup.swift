@@ -15,6 +15,8 @@ struct MovieGroup: ParseObject {
     var updatedAt: Date?
     var ACL: ParseACL?
     var originalData: Data?
+    var memberIDs: [String]?
+    var memberNames: [String]?
 
     var name: String?
     var invitationCode: String?

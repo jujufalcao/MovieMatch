@@ -157,15 +157,25 @@ struct CreateJoinGroupView: View {
             return
         }
         
+        guard let currentUserID = currentUser.objectId else {
+            errorMessage = "Could not identify your account."
+            showError = true
+            return
+        }
+
         isLoading = true
-        
         let invitationCode = String(UUID().uuidString.prefix(6)).uppercased()
-        
-        let newGroup = MovieGroup(
+
+        var newGroup = MovieGroup(
             name: cleanName,
             invitationCode: invitationCode,
             createdBy: try! Pointer(currentUser)
         )
+
+        newGroup.memberIDs = [currentUserID]
+        newGroup.memberNames = [
+            currentUser.fullName ?? currentUser.username ?? "Group Member"
+        ]
         
         
         Task {
@@ -254,11 +264,31 @@ struct CreateJoinGroupView: View {
                 
                 // Save the relationship to Back4App
                 _ = try await operation.save()
-                
+
+                // Update the group's member list
+                var updatedGroup = group
+
+                var ids = updatedGroup.memberIDs ?? []
+                var names = updatedGroup.memberNames ?? []
+
+                if let userID = currentUser.objectId, !ids.contains(userID) {
+                    ids.append(userID)
+
+                    names.append(
+                        currentUser.fullName ?? currentUser.username ?? "Group Member"
+                    )
+                }
+
+                updatedGroup.memberIDs = ids
+                updatedGroup.memberNames = names
+
+                // Save the updated group
+                let savedGroup = try await updatedGroup.save()
+
                 await MainActor.run {
                     isJoining = false
                     invitationCode = ""
-                    selectedGroup = group
+                    selectedGroup = savedGroup
                     navigateToGenres = true
                 }
                 
