@@ -23,7 +23,7 @@ struct MovieMatchApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack {
-                WelcomeView()
+                SplashView()
             }
         }
     }

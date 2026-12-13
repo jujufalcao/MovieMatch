@@ -1,7 +1,5 @@
 //
 //  SplashView.swift
-//  MovieMatch
-//
 //  Created by Julia Falcao on 12/12/26.
 //
 

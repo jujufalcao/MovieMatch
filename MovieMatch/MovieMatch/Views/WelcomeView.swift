@@ -13,7 +13,7 @@ import ParseSwift
 struct WelcomeView: View {
     @State private var email = ""
     @State private var password = ""
-    @State private var navigateToGroups = false
+    @State private var navigateToMain = false
     @State private var isLoading = false
     @State private var errorMessage = ""
     @State private var showError = false
@@ -100,8 +100,8 @@ struct WelcomeView: View {
                 Spacer()
             }
         }
-        .navigationDestination(isPresented: $navigateToGroups) {
-                    CreateJoinGroupView()
+        .navigationDestination(isPresented: $navigateToMain) {
+                    MainTabView()
         }
         .alert("Login Failed", isPresented: $showError) {
             Button("OK", role: .cancel) { }
@@ -132,7 +132,7 @@ struct WelcomeView: View {
 
                 await MainActor.run {
                     isLoading = false
-                    navigateToGroups = true
+                    navigateToMain = true
                 }
 
             } catch {
