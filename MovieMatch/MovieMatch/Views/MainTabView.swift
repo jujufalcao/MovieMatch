@@ -20,7 +20,7 @@ struct MainTabView: View {
                     Text("Home")
                 }
 
-            DiscoverView()
+            WaitingView()
                 .tabItem {
                     Image(systemName: "film")
                     Text("Discover")
