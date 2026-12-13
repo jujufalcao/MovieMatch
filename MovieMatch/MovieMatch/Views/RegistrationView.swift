@@ -12,7 +12,7 @@ import ParseSwift
 
 struct RegistrationView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var navigateToGroups = false
+    @State private var navigateToMain = false
 
     @State private var fullName = ""
     @State private var email = ""
@@ -112,8 +112,8 @@ struct RegistrationView: View {
             }
         }
         .navigationBarBackButtonHidden(false)
-        .navigationDestination(isPresented: $navigateToGroups) {
-            CreateJoinGroupView()
+        .navigationDestination(isPresented: $navigateToMain) {
+            MainTabView()
         }
         .alert("Registration Error", isPresented: $showError) {
             Button("OK", role: .cancel) { }
@@ -168,7 +168,7 @@ struct RegistrationView: View {
 
                 await MainActor.run {
                     isLoading = false
-                    navigateToGroups = true
+                    navigateToMain = true
                 }
 
             } catch {
