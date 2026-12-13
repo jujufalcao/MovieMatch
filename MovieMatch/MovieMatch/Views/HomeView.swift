@@ -6,14 +6,11 @@
 //
 
 
-
 import SwiftUI
 import ParseSwift
 
 struct HomeView: View {
-
     @State private var navigateToGroups = false
-    @Binding var selectedTab: Int
 
     private var userName: String {
         MovieMatchUser.current?.fullName ?? "Movie Lover"
@@ -25,7 +22,6 @@ struct HomeView: View {
                 Color.black.ignoresSafeArea()
 
                 VStack(spacing: 30) {
-
                     Spacer()
 
                     // App Logo and Title
@@ -83,7 +79,7 @@ struct HomeView: View {
             }
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $navigateToGroups) {
-                CreateJoinGroupView(selectedTab: $selectedTab)
+                CreateJoinGroupView()
             }
         }
     }

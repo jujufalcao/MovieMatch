@@ -13,102 +13,99 @@ import ParseSwift
 struct WelcomeView: View {
     @State private var email = ""
     @State private var password = ""
-    @State private var navigateToMain = false
     @State private var isLoading = false
     @State private var errorMessage = ""
     @State private var showError = false
+    @State private var isLoggedIn = false
 
     var body: some View {
-        ZStack {
-            Color.black
-                .ignoresSafeArea()
+        Group {
+            if isLoggedIn {
+                MainTabView()
+            } else {
+                NavigationStack {
+                    ZStack {
+                        Color.black.ignoresSafeArea()
 
-            VStack(spacing: 25) {
+                        VStack(spacing: 25) {
+                            Spacer()
 
-                Spacer()
+                            VStack(spacing: 10) {
+                                Image(systemName: "film")
+                                    .font(.system(size: 55))
+                                    .foregroundColor(.red)
 
-                // App Title
-                VStack(spacing: 10) {
-                    Image(systemName: "film")
-                        .font(.system(size: 55))
-                        .foregroundColor(.red)
+                                Text("MovieMatch")
+                                    .font(.largeTitle)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
 
-                    Text("MovieMatch")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
+                                Text("Find movies everyone will love.")
+                                    .font(.subheadline)
+                                    .foregroundColor(.gray)
+                            }
+                            .padding(40)
 
-                    Text("Find movies everyone will love.")
-                        .font(.subheadline)
-                        .foregroundColor(.gray)
-                }
-                .padding(40)
+                            VStack(spacing: 15) {
+                                TextField("Email", text: $email)
+                                    .keyboardType(.emailAddress)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .padding()
+                                    .background(Color.white)
+                                    .cornerRadius(12)
 
-            
+                                SecureField("Password", text: $password)
+                                    .padding()
+                                    .background(Color.white)
+                                    .cornerRadius(12)
 
-                // Login Form
-                VStack(spacing: 15) {
-                    TextField("Email", text: $email)
-                        .keyboardType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .padding()
-                        .background(Color.white)
-                        .cornerRadius(12)
+                                Button(action: loginUser) {
+                                    if isLoading {
+                                        ProgressView()
+                                            .tint(.white)
+                                            .frame(maxWidth: .infinity)
+                                            .padding()
+                                    } else {
+                                        Text("Log In")
+                                            .fontWeight(.bold)
+                                            .foregroundColor(.white)
+                                            .frame(maxWidth: .infinity)
+                                            .padding()
+                                    }
+                                }
+                                .background(Color.red)
+                                .cornerRadius(12)
+                                .disabled(isLoading)
+                                .padding(.bottom, 50)
 
-                    SecureField("Password", text: $password)
-                        .padding()
-                        .background(Color.white)
-                        .cornerRadius(12)
+                                NavigationLink(destination: RegistrationView()) {
+                                    HStack(spacing: 4) {
+                                        Text("Don't have an account? ")
+                                            .foregroundColor(.gray)
 
-                    Button(action: loginUser) {
-                        if isLoading {
-                            ProgressView()
-                                .tint(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                        } else {
-                            Text("Log In")
-                                .fontWeight(.bold)
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .padding()
+                                        Text("Sign up.")
+                                            .fontWeight(.semibold)
+                                            .foregroundColor(.red)
+                                    }
+                                    .font(.subheadline)
+                                }
+                            }
+                            .padding(.horizontal, 30)
+
+                            Spacer()
                         }
                     }
-                    .background(Color.red)
-                    .cornerRadius(12)
-                    .disabled(isLoading)
-                    .padding(.bottom, 50)
-                    
-
-                    
-                    NavigationLink(destination: RegistrationView()) {
-                        HStack(spacing: 4) {
-                            Text("Don't have an account? ")
-                                .foregroundColor(.gray)
-
-                            Text("Sign up.")
-                                .fontWeight(.semibold)
-                                .foregroundColor(.red)
-                        }
-                        .font(.subheadline)
+                    .alert("Login Failed", isPresented: $showError) {
+                        Button("OK", role: .cancel) { }
+                    } message: {
+                        Text(errorMessage)
                     }
-
                 }
-                .padding(.horizontal, 30)
-
-                Spacer()
             }
         }
-        .navigationDestination(isPresented: $navigateToMain) {
-                    MainTabView()
-        }
-        .alert("Login Failed", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
-        } message: {
-            Text(errorMessage)
-        }
     }
+
     
     private func loginUser() {
         let cleanEmail = email.trimmingCharacters(in: .whitespaces)
@@ -132,7 +129,7 @@ struct WelcomeView: View {
 
                 await MainActor.run {
                     isLoading = false
-                    navigateToMain = true
+                    isLoggedIn = true
                 }
 
             } catch {

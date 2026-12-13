@@ -17,8 +17,7 @@ struct GenreSelectionView: View {
     @State private var isSaving = false
     @State private var errorMessage = ""
     @State private var showError = false
-    
-    @Binding var selectedTab: Int
+    @State private var navigateToWaiting = false
     
     private let genres = [
         "Action", "Comedy",
@@ -149,6 +148,9 @@ struct GenreSelectionView: View {
             .padding(.horizontal, 25)
             .padding(.bottom, 20)
         }
+        .navigationDestination(isPresented: $navigateToWaiting) {
+            WaitingView(group: group)
+        }
         .alert("Error", isPresented: $showError) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -178,7 +180,7 @@ struct GenreSelectionView: View {
             _ = try await preference.save()
             
             isSaving = false
-            selectedTab = 1
+            navigateToWaiting = true
             
         } catch {
             isSaving = false
@@ -190,10 +192,7 @@ struct GenreSelectionView: View {
 struct GenreSelectionView_Previews: PreviewProvider {
     static var previews: some View {
         NavigationStack {
-            GenreSelectionView(
-                group: MovieGroup(),
-                selectedTab: .constant(0)
-            )
+            GenreSelectionView(group: MovieGroup())
         }
     }
 }

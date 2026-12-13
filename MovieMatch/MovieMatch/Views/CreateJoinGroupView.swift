@@ -26,8 +26,6 @@ struct CreateJoinGroupView: View {
     @State private var successMessage = ""
     @State private var navigateToGenres = false
     
-    @Binding var selectedTab: Int
-    
     var body: some View {
         ZStack {
             Color.black
@@ -132,18 +130,13 @@ struct CreateJoinGroupView: View {
             Text(successMessage)
         }
         .alert("Error", isPresented: $showError) {
-            Button("OK") {
-                navigateToGenres = true
-            }
+            Button("OK", role: .cancel) { }
         } message: {
             Text(errorMessage)
         }
         .navigationDestination(isPresented: $navigateToGenres) {
             if let group = selectedGroup {
-                GenreSelectionView(
-                    group: group,
-                    selectedTab: $selectedTab
-                )
+                GenreSelectionView(group: group)
             }
         }
     }
@@ -313,7 +306,7 @@ struct CreateJoinGroupView: View {
     struct CreateJoinGroupView_Previews: PreviewProvider {
         static var previews: some View {
             NavigationStack {
-                CreateJoinGroupView(selectedTab: .constant(0))
+                CreateJoinGroupView()
             }
         }
     }
