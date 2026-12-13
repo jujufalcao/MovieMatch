@@ -22,6 +22,8 @@ struct WaitingView: View {
     @State private var isLoading = true
     @State private var errorMessage = ""
     @State private var showError = false
+    
+    @Binding var selectedTab: Int
 
     private var allMembersSubmitted: Bool {
         !memberIDs.isEmpty &&
@@ -99,7 +101,7 @@ struct WaitingView: View {
                 .multilineTextAlignment(.center)
 
             NavigationLink {
-                CreateJoinGroupView()
+                CreateJoinGroupView(selectedTab: $selectedTab)
             } label: {
                 Text("Create / Join a Group")
                     .fontWeight(.bold)

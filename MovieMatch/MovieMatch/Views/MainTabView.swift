@@ -10,27 +10,31 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @State private var selectedTab = 0
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
 
-            HomeView()
+            HomeView(selectedTab: $selectedTab)
                 .tabItem {
                     Image(systemName: "house")
                     Text("Home")
                 }
+                .tag(0)
 
-            WaitingView()
+            WaitingView(selectedTab: $selectedTab)
                 .tabItem {
                     Image(systemName: "film")
                     Text("Discover")
                 }
+                .tag(1)
 
             ProfileView()
                 .tabItem {
                     Image(systemName: "person")
                     Text("Profile")
                 }
+                .tag(2)
         }
         .tint(Color(red: 0.60, green: 0.08, blue: 0.12))
     }

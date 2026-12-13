@@ -13,6 +13,7 @@ import ParseSwift
 struct HomeView: View {
 
     @State private var navigateToGroups = false
+    @Binding var selectedTab: Int
 
     private var userName: String {
         MovieMatchUser.current?.fullName ?? "Movie Lover"
@@ -82,7 +83,7 @@ struct HomeView: View {
             }
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $navigateToGroups) {
-                CreateJoinGroupView()
+                CreateJoinGroupView(selectedTab: $selectedTab)
             }
         }
     }
