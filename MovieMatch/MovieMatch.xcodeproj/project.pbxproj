@@ -7,16 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CB52784630CF87BA00839988 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = CB52784530CF87BA00839988 /* Secrets.xcconfig */; };
 		CB84438E30C4822900B93D42 /* ParseSwift in Frameworks */ = {isa = PBXBuildFile; productRef = CB84438D30C4822900B93D42 /* ParseSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		CB52784530CF87BA00839988 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		CB84437C30C47E1F00B93D42 /* MovieMatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieMatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CB52784830CF89AD00839988 /* Exceptions for "MovieMatch" folder in "MovieMatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CB84437B30C47E1F00B93D42 /* MovieMatch */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		CB84437E30C47E1F00B93D42 /* MovieMatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CB52784830CF89AD00839988 /* Exceptions for "MovieMatch" folder in "MovieMatch" target */,
+			);
 			path = MovieMatch;
 			sourceTree = "<group>";
 		};
@@ -37,6 +52,7 @@
 		CB84437330C47E1F00B93D42 = {
 			isa = PBXGroup;
 			children = (
+				CB52784530CF87BA00839988 /* Secrets.xcconfig */,
 				CB84437E30C47E1F00B93D42 /* MovieMatch */,
 				CB84437D30C47E1F00B93D42 /* Products */,
 			);
@@ -118,6 +134,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB52784630CF87BA00839988 /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -136,6 +153,7 @@
 /* Begin XCBuildConfiguration section */
 		CB84438530C47E2000B93D42 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CB52784530CF87BA00839988 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -265,6 +283,7 @@
 				DEVELOPMENT_TEAM = F2W75F9JV8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieMatch/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -297,6 +316,7 @@
 				DEVELOPMENT_TEAM = F2W75F9JV8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieMatch/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

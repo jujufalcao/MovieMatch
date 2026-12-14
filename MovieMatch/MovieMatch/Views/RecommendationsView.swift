@@ -77,6 +77,23 @@ struct RecommendationsView: View {
                         Text(errorMessage)
                             .foregroundColor(.red)
                     }
+                    if !isLoading {
+                        NavigationLink {
+                            SunnyChatView(context: sunnyContext)
+                        } label: {
+                            HStack {
+                                Image(systemName: "sparkles")
+                                Text("Ask Sunny")
+                                    .fontWeight(.bold)
+                            }
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color(red: 0.60, green: 0.08, blue: 0.12))
+                            .cornerRadius(15)
+                        }
+                        .padding(.top, 5)
+                    }
                 }
                 .padding(25)
             }
@@ -88,6 +105,38 @@ struct RecommendationsView: View {
         }
     }
 
+    private var sunnyContext: String {
+
+        let genres = hasCommonGenres ? sharedGenres : combinedGenres
+
+        let genreDescription = hasCommonGenres
+            ? "Genres in common"
+            : "Combined group genres (no shared genres)"
+
+        let movieList = movies.isEmpty
+            ? "No movies are currently available."
+            : movies.map { movie in
+                """
+                - \(movie.title)
+                - Release year: \(movie.releaseYear)
+                - Rating: \(String(format: "%.1f", movie.voteAverage))/10
+                - Description: \(movie.overview)
+                """
+            }.joined(separator: "\n")
+
+        return """
+        You are helping a MovieMatch group choose a movie.
+
+        Group name: \(group.name ?? "Movie Group")
+
+        \(genreDescription):
+        \(genres.joined(separator: ", "))
+
+        Current movie recommendations:
+        \(movieList)
+        """
+    }
+    
     // Displays the selected genres
     private func genreList(_ genres: [String], color: Color) -> some View {
         VStack(spacing: 12) {
