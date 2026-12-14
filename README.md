@@ -52,7 +52,7 @@ Optional Nice-to-have Stories
 ### 3. Navigation
 #### Tab Navigation (Tab to Screen)
 - Home
-- Discover
+- Discover (Optional)
 - Profile
 - Watchlist (Optional)
 
