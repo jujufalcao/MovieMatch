@@ -20,6 +20,8 @@ struct RecommendationsView: View {
     @State private var movies: [Movie] = []
     @State private var isLoading = true
     @State private var errorMessage = ""
+    
+    @State private var showSunny = false
 
     private let movieService = MovieService()
 
@@ -77,29 +79,37 @@ struct RecommendationsView: View {
                         Text(errorMessage)
                             .foregroundColor(.red)
                     }
-                    if !isLoading {
-                        NavigationLink {
-                            SunnyChatView(context: sunnyContext)
-                        } label: {
-                            HStack {
-                                Image(systemName: "sparkles")
-                                Text("Ask Sunny")
-                                    .fontWeight(.bold)
-                            }
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color(red: 0.60, green: 0.08, blue: 0.12))
-                            .cornerRadius(15)
-                        }
-                        .padding(.top, 5)
-                    }
                 }
                 .padding(25)
             }
         }
         .navigationTitle("Recommendations")
         .navigationBarTitleDisplayMode(.inline)
+        .overlay(alignment: .bottomTrailing) {
+
+            if !isLoading {
+                Button {
+                    showSunny = true
+                } label: {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(width: 60, height: 60)
+                        .background(
+                            Color(red: 0.60, green: 0.08, blue: 0.12)
+                        )
+                        .clipShape(Circle())
+                        .shadow(color: .black.opacity(0.4), radius: 6)
+                }
+                .padding(.trailing, 20)
+                .padding(.bottom, 25)
+            }
+        }
+        .sheet(isPresented: $showSunny) {
+            NavigationStack {
+                SunnyChatView(context: sunnyContext)
+            }
+        }
         .task {
             await comparePreferences()
         }
