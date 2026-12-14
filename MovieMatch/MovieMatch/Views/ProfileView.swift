@@ -11,7 +11,7 @@ import ParseSwift
 struct ProfileView: View {
 
     @State private var showLogoutAlert = false
-    @State private var navigateToWelcome = false
+    @Binding var isLoggedIn: Bool
 
     private var currentUser: MovieMatchUser? {
         MovieMatchUser.current
@@ -144,6 +144,9 @@ struct ProfileView: View {
         Task {
             do {
                 try await MovieMatchUser.logout()
+
+                isLoggedIn = false
+
             } catch {
                 print("LOGOUT ERROR: \(error.localizedDescription)")
             }

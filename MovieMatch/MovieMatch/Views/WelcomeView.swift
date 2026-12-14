@@ -21,7 +21,7 @@ struct WelcomeView: View {
     var body: some View {
         Group {
             if isLoggedIn {
-                MainTabView()
+                MainTabView(isLoggedIn: $isLoggedIn)
             } else {
                 NavigationStack {
                     ZStack {
