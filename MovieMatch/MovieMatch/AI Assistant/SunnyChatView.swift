@@ -12,6 +12,7 @@ struct SunnyChatView: View {
 
     let context: String
 
+    @Environment(\.dismiss) private var dismiss
     @State private var messages: [ChatMessage] = [
         ChatMessage(
             role: .assistant,
@@ -95,8 +96,15 @@ struct SunnyChatView: View {
         .background(Color.black.ignoresSafeArea())
         .navigationTitle("Sunny")
         .navigationBarTitleDisplayMode(.inline)
-        .preferredColorScheme(.dark)
-    }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Done") {
+                    dismiss()
+                }
+                .foregroundColor(.red)
+            }
+        }
+        .preferredColorScheme(.dark)    }
 
     private func sendMessage() {
         let question = draftMessage.trimmingCharacters(
