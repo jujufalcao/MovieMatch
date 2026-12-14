@@ -6,13 +6,11 @@
 //
 
 
-
 import SwiftUI
 import ParseSwift
 
 struct RegistrationView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var navigateToMain = false
 
     @State private var fullName = ""
     @State private var email = ""
@@ -22,6 +20,7 @@ struct RegistrationView: View {
     @State private var isLoading = false
     @State private var errorMessage = ""
     @State private var showError = false
+    @State private var showSuccess = false
 
     var body: some View {
         ZStack {
@@ -91,7 +90,7 @@ struct RegistrationView: View {
                     .cornerRadius(12)
                     .padding(.horizontal, 25)
                     .disabled(isLoading)
-
+                    
                     // Return to Login
                     Button {
                         dismiss()
@@ -112,13 +111,32 @@ struct RegistrationView: View {
             }
         }
         .navigationBarBackButtonHidden(false)
-        .navigationDestination(isPresented: $navigateToMain) {
-            MainTabView()
-        }
-        .alert("Registration Error", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
+        .alert(
+            showSuccess ? "Account Created!" : "Registration Error",
+            isPresented: Binding(
+                get: { showSuccess || showError },
+                set: { isPresented in
+                    if !isPresented {
+                        showSuccess = false
+                        showError = false
+                    }
+                }
+            )
+        ) {
+            Button("OK") {
+                if showSuccess {
+                    showSuccess = false
+                    dismiss()
+                } else {
+                    showError = false
+                }
+            }
         } message: {
-            Text(errorMessage)
+            Text(
+                showSuccess
+                ? "Your account was created successfully! Please log in with your email and password."
+                : errorMessage
+            )
         }
     }
 
@@ -152,30 +170,28 @@ struct RegistrationView: View {
 
         Task {
             do {
+                // Log out any existing user before creating a new account
+                if MovieMatchUser.current != nil {
+                    try await MovieMatchUser.logout()
+                }
+                
                 let newUser = MovieMatchUser(
                     username: cleanEmail,
                     email: cleanEmail,
                     password: password,
                     fullName: cleanName
                 )
-
-                print("Current user:", MovieMatchUser.current?.objectId ?? "None")
-                print("New user:", newUser.objectId ?? "None")
-
+                
                 let signedUpUser = try await newUser.signup()
-
+                
                 print("Registered user: \(signedUpUser.email ?? "")")
-
+                
+                // Log out the newly registered user so they can log in normally
+                try await MovieMatchUser.logout()
+                
                 await MainActor.run {
                     isLoading = false
-                    navigateToMain = true
-                }
-
-            } catch {
-                await MainActor.run {
-                    isLoading = false
-                    errorMessage = error.localizedDescription
-                    showError = true
+                    showSuccess = true
                 }
             }
         }
